@@ -1196,7 +1196,7 @@ void menu() {
         cout << "i. Encontrar Pokemons proximos (raio de 100 metros)" << endl;
         cout << "s. Sair" << endl;
 
-        string opcao = minusculas(lerLinha("Escolha uma opcao: "));
+        string opcao = minusculas(lerLinha("Escolha uma opcao: ")); // aceita letras minusculas e maiusculas
 
         if (opcao.length() != 1) {
             opcao = "?";   // vazio ou mais de uma letra: cai no "default"
@@ -1204,25 +1204,39 @@ void menu() {
 
         if (!fimDaEntrada) {
 
-            switch (opcao[0]) {
+            if (opcao[0] == 'a') {
+                cadastrarCidade();
 
-                case 'a': cadastrarCidade();           break;
-                case 'b': cadastrarEstrada();          break;
-                case 'c': buscarCentroPokemon();       break;
-                case 'd': cadastrarPokemon();          break;
-                case 'e': removerPokemon();            break;
-                case 'f': listarPokemonsPorNome();     break;
-                case 'g': listarPokemonsPorTipo();     break;
-                case 'h': contarPokemonsPorTipo();     break;
-                case 'i': encontrarPokemonsProximos(); break;
+            } else if (opcao[0] == 'b') {
+                cadastrarEstrada();
 
-                case 's':
-                    cout << "Encerrando a Pokedex..." << endl;
-                    sair = true;
-                    break;
+            } else if (opcao[0] == 'c') {
+                buscarCentroPokemon();
 
-                default:
-                    cout << "Opcao invalida!" << endl;
+            } else if (opcao[0] == 'd') {
+                cadastrarPokemon();
+
+            } else if (opcao[0] == 'e') {
+                removerPokemon();
+
+            } else if (opcao[0] == 'f') {
+                listarPokemonsPorNome();
+
+            } else if (opcao[0] == 'g') {
+                listarPokemonsPorTipo();
+
+            } else if (opcao[0] == 'h') {
+                contarPokemonsPorTipo();
+
+            } else if (opcao[0] == 'i') {
+                encontrarPokemonsProximos();
+
+            } else if (opcao[0] == 's') {
+                cout << "Encerrando a Pokedex..." << endl;
+                sair = true;
+
+            } else {
+                cout << "Opcao invalida!" << endl;
             }
         }
     }
